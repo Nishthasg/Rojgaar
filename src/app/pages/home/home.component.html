@@ -112,9 +112,10 @@
 <div class="my-5 px-3 px-md-4 high-rated-workers">
   <h2 class="mb-3 mb-md-4">High Rated Workers Near you</h2>
   <div class="row g-3 g-md-4">
-    <div class="col-12 col-md-6 col-lg-3" *ngFor="let worker of HighRatedWorker">
+    <div class="col-12 col-md-6 col-lg-3" *ngFor="let worker of HighRatedWorker | slice:0:4">
       <div class="card worker-card h-100 w-100 shadow-sm">
-        <img src="../../../assets/Images/home.jpg" class="card-img-top worker-card__img" alt="">
+        <!-- <img src="../../../assets/Images/home.jpg" class="card-img-top worker-card__img" alt=""> -->
+         <img src="{{worker.profileImage?.url || '../../../assets/Images/home.jpg'}}" class="card-img-top worker-card__img" alt="">
         <div class="card-body text-center">
           <div class="rating">
             <i class="bi bi-star-fill text-warning"></i>

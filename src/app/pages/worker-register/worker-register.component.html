@@ -98,15 +98,19 @@
             <div class="col-12 col-sm-6">
                 <div class="form-group">
                     <label>Availability</label>
-                    <input class="form-control" type="text" formControlName="availability">
-                     <p *ngIf="workerForm.controls['availability'].touched && workerForm.controls['availability'].hasError('required')" class="text-danger">Availability is required</p>
+                    <select class="form-control" formControlName="availability">
+                        <option value="">Select availability</option>
+                        <option value="true">Available</option>
+                        <option value="false">Not available</option>
+                    </select>
                 </div>
             </div>
             <div class="col-12 col-sm-6">
                 <div class="form-group">
                     <label>Upload Photo</label>
-                    <input class="form-control" type="file" formControlName="profileImage">
-                     <p *ngIf="workerForm.controls['profileImage'].touched && workerForm.controls['profileImage'].hasError('required')" class="text-danger">Profile Photo is required</p>
+                    <input class="form-control" type="file" accept="image/png,image/jpeg,image/webp" (change)="onImageSelected($event)">
+                     <p *ngIf="imageError" class="text-danger">{{ imageError }}</p>
+                     <img *ngIf="imagePreview" [src]="imagePreview" alt="Profile preview" class="mt-2 rounded" style="width: 96px; height: 96px; object-fit: cover;">
                 </div>
             </div>
             <div class="col-12">
